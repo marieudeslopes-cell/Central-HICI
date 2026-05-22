@@ -23,8 +23,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a56db'/><text y='.9em' font-size='80' x='10'>🏥</text></svg>">
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a56db'/><text y='.9em' font-size='80' x='10'>🏥</text></svg>">
 
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
 <style>
 :root {
   --bg:#f0f4f8; --surface:#fff; --surface2:#f7f9fc; --border:#e2e8f0;
@@ -36,7 +36,7 @@
   --red:#c81e1e; --red-lt:#fde8e8;
   --purple:#6c2bd9; --purple-lt:#f5f3ff;
   --gray:#374151; --muted:#6b7280; --text:#111827;
-  --font:'Outfit',sans-serif; --mono:'JetBrains Mono',monospace;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; --mono:'Courier New',Courier,monospace;
   --r:12px; --r-sm:8px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -311,20 +311,20 @@ tr:hover td{background:var(--surface2)}
       </div>
       <div class="form-group">
         <label class="form-label">Login (CPF ou Usuário)</label>
-        <div class="input-icon"><i class="fas fa-user"></i>
+        <div class="input-icon">👤
           <input class="form-input" id="lUser" placeholder="CPF ou login" autocomplete="username"
             onkeydown="if(event.key==='Enter')document.getElementById('lPass').focus()">
         </div>
       </div>
       <div class="form-group">
         <label class="form-label">Senha</label>
-        <div class="input-icon"><i class="fas fa-lock"></i>
+        <div class="input-icon">🔒
           <input class="form-input" id="lPass" type="password" placeholder="••••••••"
             autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
         </div>
       </div>
       <button class="btn-login" onclick="doLogin()">
-        <i class="fas fa-sign-in-alt"></i> Acessar Sistema
+         Acessar Sistema
       </button>
     </div>
 
@@ -335,7 +335,7 @@ tr:hover td{background:var(--surface2)}
       </div>
       <div class="form-group">
         <label class="form-label">CPF cadastrado</label>
-        <div class="input-icon"><i class="fas fa-id-card"></i>
+        <div class="input-icon">🪪
           <input class="form-input" placeholder="000.000.000-00">
         </div>
       </div>
@@ -360,14 +360,14 @@ tr:hover td{background:var(--surface2)}
       <div class="clock-display" id="clock">--:--:--</div>
       <span class="sector-badge" id="sectorBadge"></span>
       <button class="btn-icon" onclick="openNotif()" id="notifBtn">
-        <i class="fas fa-bell"></i>
+        🔔
         <span class="notif-dot" id="notifDot"></span>
       </button>
       <div class="user-chip">
         <div class="user-avatar" id="userAv"></div>
         <span class="user-name" id="userName"></span>
       </div>
-      <button class="btn-logout" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Sair</button>
+      <button class="btn-logout" onclick="doLogout()"> Sair</button>
     </div>
   </header>
   <div class="app-body">
@@ -381,7 +381,7 @@ tr:hover td{background:var(--surface2)}
 <!-- Notificações -->
 <div class="modal-overlay" id="mNotif">
   <div class="modal" style="max-width:400px">
-    <div class="modal-title"><i class="fas fa-bell" style="color:var(--blue)"></i> Notificações</div>
+    <div class="modal-title"> Notificações</div>
     <div id="notifBody"></div>
     <div class="modal-footer">
       <button class="btn btn-outline btn-sm" onclick="limparNotif()">Limpar</button>
@@ -393,7 +393,7 @@ tr:hover td{background:var(--surface2)}
 <!-- Cadastro Usuário -->
 <div class="modal-overlay" id="mCadastro">
   <div class="modal">
-    <div class="modal-title"><i class="fas fa-user-plus" style="color:var(--blue)"></i> <span id="mCadTitulo">Cadastrar Usuário</span></div>
+    <div class="modal-title"> <span id="mCadTitulo">Cadastrar Usuário</span></div>
     <div class="form-row"><label class="form-label">Nome Completo *</label><input class="form-input" id="c-nome" placeholder="Nome completo"></div>
     <div class="form-row"><label class="form-label">CPF *</label><input class="form-input" id="c-cpf" placeholder="000.000.000-00" oninput="maskCPF(this)"></div>
     <div class="form-row" id="c-coren-row" style="display:none">
@@ -419,7 +419,7 @@ tr:hover td{background:var(--surface2)}
     <div class="form-row"><label class="form-label">Telefone</label><input class="form-input" id="c-tel" placeholder="(00) 00000-0000"></div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeModal('mCadastro')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarCadastro()"><i class="fas fa-save"></i> Salvar</button>
+      <button class="btn btn-primary" onclick="salvarCadastro()"> Salvar</button>
     </div>
   </div>
 </div>
@@ -427,7 +427,7 @@ tr:hover td{background:var(--surface2)}
 <!-- Nova Solicitação Transporte -->
 <div class="modal-overlay" id="mTransp">
   <div class="modal">
-    <div class="modal-title"><i class="fas fa-ambulance" style="color:var(--purple)"></i> Solicitar Transporte</div>
+    <div class="modal-title"> Solicitar Transporte</div>
     <div class="form-row"><label class="form-label">Paciente *</label><input class="form-input" id="t-pac" placeholder="Nome completo do paciente"></div>
     <div class="form-row-2">
       <div class="form-row" style="margin:0"><label class="form-label">Origem *</label>
@@ -459,7 +459,7 @@ tr:hover td{background:var(--surface2)}
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeModal('mTransp')">Cancelar</button>
-      <button class="btn btn-primary" onclick="submitTransp()"><i class="fas fa-paper-plane"></i> Enviar</button>
+      <button class="btn btn-primary" onclick="submitTransp()"> Enviar</button>
     </div>
   </div>
 </div>
@@ -467,7 +467,7 @@ tr:hover td{background:var(--surface2)}
 <!-- Nova Solicitação Hotelaria -->
 <div class="modal-overlay" id="mHotel">
   <div class="modal">
-    <div class="modal-title"><i class="fas fa-broom" style="color:var(--orange)"></i> Solicitar Hotelaria</div>
+    <div class="modal-title"> Solicitar Hotelaria</div>
     <div class="form-row"><label class="form-label">Tipo de Solicitação *</label>
       <select class="form-select" id="h-tipo" onchange="onHTipo()">
         <option value="">Selecionar...</option>
@@ -497,7 +497,7 @@ tr:hover td{background:var(--surface2)}
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeModal('mHotel')">Cancelar</button>
-      <button class="btn btn-primary" onclick="submitHotel()"><i class="fas fa-paper-plane"></i> Enviar</button>
+      <button class="btn btn-primary" onclick="submitHotel()"> Enviar</button>
     </div>
   </div>
 </div>
@@ -505,7 +505,7 @@ tr:hover td{background:var(--surface2)}
 <!-- Modal Atribuir Auxiliar -->
 <div class="modal-overlay" id="mAtrib">
   <div class="modal" style="max-width:420px">
-    <div class="modal-title"><i class="fas fa-user-check" style="color:var(--purple)"></i> Atribuir Auxiliar</div>
+    <div class="modal-title"> Atribuir Auxiliar</div>
     <p style="font-size:12px;color:var(--muted);margin-bottom:14px" id="atribDesc"></p>
     <div id="atribList"></div>
     <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('mAtrib')">Cancelar</button></div>
@@ -515,7 +515,7 @@ tr:hover td{background:var(--surface2)}
 <!-- Modal Leito -->
 <div class="modal-overlay" id="mLeito">
   <div class="modal" style="max-width:420px">
-    <div class="modal-title"><i class="fas fa-bed" style="color:var(--blue)"></i> Leito <span id="leitoNum"></span></div>
+    <div class="modal-title"> Leito <span id="leitoNum"></span></div>
     <div id="leitoInfo" style="margin-bottom:14px"></div>
     <div class="form-row"><label class="form-label">Status</label>
       <select class="form-select" id="l-status">
@@ -534,7 +534,7 @@ tr:hover td{background:var(--surface2)}
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeModal('mLeito')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarLeito()"><i class="fas fa-save"></i> Salvar</button>
+      <button class="btn btn-primary" onclick="salvarLeito()"> Salvar</button>
     </div>
   </div>
 </div>
@@ -542,7 +542,7 @@ tr:hover td{background:var(--surface2)}
 <!-- Modal Registro Visita / Entrada Portaria -->
 <div class="modal-overlay" id="mVisita">
   <div class="modal" style="max-width:420px">
-    <div class="modal-title"><i class="fas fa-person-walking-arrow-right" style="color:var(--teal)"></i> <span id="mVisitaTitulo">Registrar Entrada</span></div>
+    <div class="modal-title"> <span id="mVisitaTitulo">Registrar Entrada</span></div>
     <div class="form-row"><label class="form-label">Nome do Visitante / Acompanhante *</label>
       <input class="form-input" id="v-nome" placeholder="Nome completo">
     </div>
@@ -563,7 +563,7 @@ tr:hover td{background:var(--surface2)}
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeModal('mVisita')">Cancelar</button>
-      <button class="btn btn-teal" onclick="salvarVisita()"><i class="fas fa-check"></i> Registrar Entrada</button>
+      <button class="btn btn-teal" onclick="salvarVisita()">✓ Registrar Entrada</button>
     </div>
   </div>
 </div>
@@ -571,7 +571,7 @@ tr:hover td{background:var(--surface2)}
 <!-- Modal Internação NIR -->
 <div class="modal-overlay" id="mInternar">
   <div class="modal" style="max-width:460px">
-    <div class="modal-title"><i class="fas fa-user-plus" style="color:var(--green)"></i> Registrar Nova Internação</div>
+    <div class="modal-title"> Registrar Nova Internação</div>
     <div class="form-row"><label class="form-label">Nome do Paciente *</label>
       <input class="form-input" id="i-pac" placeholder="Nome completo">
     </div>
@@ -591,7 +591,7 @@ tr:hover td{background:var(--surface2)}
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeModal('mInternar')">Cancelar</button>
-      <button class="btn btn-success" onclick="salvarInternacao()"><i class="fas fa-check"></i> Internar Paciente</button>
+      <button class="btn btn-success" onclick="salvarInternacao()">✓ Internar Paciente</button>
     </div>
   </div>
 </div>
@@ -877,7 +877,7 @@ function updNotifBadge(){
   const n=S.notificacoes.filter(n=>!n.lido&&(n.setor===s||n.setor==='all')).length;
   document.getElementById('notifDot').style.display=n>0?'block':'none';
 }
-function limparNotif(){ S.notificacoes=[]; saveAll(); document.getElementById('notifBody').innerHTML='<div class="empty"><i class="fas fa-bell-slash"></i><p>Sem notificações</p></div>'; updNotifBadge(); }
+function limparNotif(){ S.notificacoes=[]; saveAll(); document.getElementById('notifBody').innerHTML='<div class="empty">🔕<p>Sem notificações</p></div>'; updNotifBadge(); }
 
 function maskCPF(el){ let v=el.value.replace(/\D/g,'').slice(0,11); v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/,'$1.$2.$3-$4'); el.value=v; }
 
@@ -1114,7 +1114,7 @@ function render(id){
     case 'nir-internar':   nirInternar(c); break;
     case 'nir-internacoes':nirInternacoes(c); break;
     case 'nir-altas':      nirAltas(c); break;
-    default: c.innerHTML='<div class="empty"><i class="fas fa-tools"></i><p>Módulo em desenvolvimento</p></div>';
+    default: c.innerHTML='<div class="empty"><p>Módulo em desenvolvimento</p></div>';
   }
 }
 
@@ -1125,7 +1125,7 @@ function openNotif(){
   const s=S.user.setor;
   const list=S.notificacoes.filter(n=>n.setor===s||n.setor==='all');
   const el=document.getElementById('notifBody');
-  if(!list.length){ el.innerHTML='<div class="empty"><i class="fas fa-bell-slash"></i><p>Sem notificações</p></div>'; }
+  if(!list.length){ el.innerHTML='<div class="empty">🔕<p>Sem notificações</p></div>'; }
   else el.innerHTML=list.map(n=>`
     <div style="padding:10px;border-bottom:1px solid var(--border);${!n.lido?'background:var(--blue-lt);':''}border-radius:6px;margin-bottom:4px">
       <div style="font-weight:700;font-size:12px;margin-bottom:2px">${n.title}</div>
@@ -1156,7 +1156,7 @@ function admDash(c){
     ${kpi('fa-soap','var(--orange-lt)','var(--orange)',pH,'Hotelaria Pendente')}
     ${kpi('fa-users','var(--blue-lt)','var(--blue)',S.usuarios.length,'Usuários')}
   </div>
-  <div class="card"><div class="card-title"><i class="fas fa-bed"></i>Mapa de Leitos — Visão Geral</div><div class="bed-grid-v" id="adm-bg"></div></div>`;
+  <div class="card"><div class="card-title">🛏Mapa de Leitos — Visão Geral</div><div class="bed-grid-v" id="adm-bg"></div></div>`;
   bedGrid('adm-bg', true);
 }
 
@@ -1167,7 +1167,7 @@ function admUsuarios(c){
   c.innerHTML=`
   <div class="page-header">
     <div><div class="page-title">Usuários Cadastrados</div><div class="page-subtitle">${S.usuarios.length} usuário(s) ativo(s)</div></div>
-    <button class="btn btn-primary" onclick="go('adm-cadastro')"><i class="fas fa-user-plus"></i> Novo</button>
+    <button class="btn btn-primary" onclick="go('adm-cadastro')">+ Novo</button>
   </div>
   <div class="card"><div class="table-wrap"><table>
     <thead><tr><th>Nome</th><th>CPF</th><th>COREN</th><th>E-mail</th><th>Setor</th><th>Login</th><th>Perfil</th><th></th></tr></thead>
@@ -1180,13 +1180,13 @@ function admUsuarios(c){
         <td><span class="badge" style="background:${SETORES[u.setor]?.bg||'#f1f5f9'};color:${SETORES[u.setor]?.color||'#374151'}">${SETORES[u.setor]?.label||u.setor}</span></td>
         <td><code style="font-size:10px;background:var(--bg);padding:2px 6px;border-radius:4px">${u.login}</code></td>
         <td>${u.role==='admin'?'<span class="badge b-crit">Admin</span>':'<span class="badge b-norm">Usuário</span>'}</td>
-        <td><button class="btn btn-xs btn-danger" onclick="excluirUser('${u.id}')"><i class="fas fa-trash"></i></button></td>
+        <td><button class="btn btn-xs btn-danger" onclick="excluirUser('${u.id}')">🗑</button></td>
       </tr>`).join('')}
     </tbody>
   </table></div></div>
   ${bloqueados.length?`
   <div class="card" style="border:1px solid #fcd34d">
-    <div class="card-title" style="color:var(--orange)"><i class="fas fa-clock" style="color:var(--orange)"></i> CPF/COREN Bloqueados — Aguardando 7 dias</div>
+    <div class="card-title" style="color:var(--orange)"> CPF/COREN Bloqueados — Aguardando 7 dias</div>
     <div class="table-wrap"><table>
       <thead><tr><th>Nome</th><th>CPF</th><th>COREN</th><th>Excluído em</th><th>Dias Restantes</th><th>Por</th></tr></thead>
       <tbody>${bloqueados.map(e=>{
@@ -1241,14 +1241,14 @@ function admCadastro(c){
       <div class="form-row" style="margin:0"><label class="form-label">Senha *</label><input class="form-input" id="ci-senha" type="password" placeholder="Mín. 8 caracteres"></div>
     </div>
     <div style="background:var(--blue-lt);border-radius:8px;padding:10px;font-size:11px;color:var(--blue);margin-bottom:14px">
-      <i class="fas fa-info-circle"></i> <strong>Regras de cadastro:</strong><br>
+      ℹ️ <strong>Regras de cadastro:</strong><br>
       • CPF e COREN devem ser únicos no sistema<br>
       • Após exclusão, aguardar 7 dias para novo cadastro com o mesmo CPF/COREN<br>
       • Senha mínima de 8 caracteres
     </div>
     <div style="display:flex;gap:9px;margin-top:6px">
       <button class="btn btn-outline" onclick="go('adm-usuarios')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarCadastroInline()"><i class="fas fa-save"></i> Cadastrar</button>
+      <button class="btn btn-primary" onclick="salvarCadastroInline()"> Cadastrar</button>
     </div>
   </div>`;
 }
@@ -1386,7 +1386,7 @@ function trPainel(c){
   <div class="page-header">
     <div><div class="page-title">Painel Central de Transporte</div>
     <div class="page-subtitle">Despacho e gestão em tempo real — ${new Date().toLocaleString('pt-BR')}</div></div>
-    <button class="btn btn-primary" onclick="abrirMTransp()"><i class="fas fa-plus"></i> Nova Solicitação</button>
+    <button class="btn btn-primary" onclick="abrirMTransp()">+ Nova Solicitação</button>
   </div>
 
   <!-- KPIs -->
@@ -1400,18 +1400,18 @@ function trPainel(c){
   <!-- PAINEL DE DESPACHO -->
   <div class="card" style="border:2px solid var(--orange-lt)">
     <div class="card-title" style="color:var(--orange)">
-      <i class="fas fa-paper-plane" style="color:var(--orange)"></i>
+      
       Central de Despacho — Solicitações Aguardando
       ${pend.length?`<span class="badge b-pend" style="margin-left:8px">${pend.length} pendente(s)</span>`:''}
     </div>
-    ${pend.length===0?`<div class="empty" style="padding:24px"><i class="fas fa-check-circle"></i><p>Nenhuma solicitação pendente</p></div>`:`
+    ${pend.length===0?`<div class="empty" style="padding:24px">✅<p>Nenhuma solicitação pendente</p></div>`:`
     <div style="display:flex;flex-direction:column;gap:10px" id="despacho-list"></div>`}
   </div>
 
   <!-- EM CURSO -->
   <div class="card">
     <div class="card-title" style="color:var(--blue)">
-      <i class="fas fa-route" style="color:var(--blue)"></i>
+      
       Transportes em Curso
       ${actv.length?`<span class="badge b-prog" style="margin-left:8px">${actv.length} em rota</span>`:''}
     </div>
@@ -1421,7 +1421,7 @@ function trPainel(c){
   <!-- AUXILIARES -->
   <div class="card">
     <div class="card-title" style="color:var(--purple)">
-      <i class="fas fa-person-walking" style="color:var(--purple)"></i>
+      
       Equipe de Auxiliares
     </div>
     <div id="aux-painel-list"></div>
@@ -1438,7 +1438,7 @@ function trPainel(c){
       <div class="req-card ${t.prio}" style="${alerta?'border:2px solid var(--red)':''}">
         <div class="req-head">
           <div style="display:flex;align-items:center;gap:8px">
-            <div class="req-ttl"><i class="fas fa-user" style="font-size:10px;color:var(--muted)"></i> ${t.paciente}</div>
+            <div class="req-ttl"> ${t.paciente}</div>
             ${alerta?`<span class="badge b-busy" style="animation:blink 1s step-end infinite">⚠️ ${tempoEsp}min esperando</span>`:`<span style="font-size:11px;color:var(--muted)">⏱ ${tempoEsp}min</span>`}
           </div>
           <div style="display:flex;gap:5px">
@@ -1447,18 +1447,18 @@ function trPainel(c){
           </div>
         </div>
         <div class="req-meta">
-          <span><i class="fas fa-map-marker-alt"></i> <strong>${t.origem}</strong></span>
-          <span><i class="fas fa-arrow-right"></i></span>
-          <span><i class="fas fa-flag-checkered"></i> <strong>${t.destino}</strong></span>
-          ${t.equip?`<span><i class="fas fa-wheelchair"></i> ${t.equip}</span>`:''}
-          <span><i class="fas fa-user-nurse"></i> ${t.solicitante}</span>
+          <span>📍 <strong>${t.origem}</strong></span>
+          <span>→</span>
+          <span>🏁 <strong>${t.destino}</strong></span>
+          ${t.equip?`<span>♿ ${t.equip}</span>`:''}
+          <span>👩‍⚕️ ${t.solicitante}</span>
         </div>
-        ${t.obs?`<div style="font-size:11px;color:var(--orange);margin-bottom:8px;padding:6px;background:var(--orange-lt);border-radius:6px"><i class="fas fa-exclamation-triangle"></i> ${t.obs}</div>`:''}
+        ${t.obs?`<div style="font-size:11px;color:var(--orange);margin-bottom:8px;padding:6px;background:var(--orange-lt);border-radius:6px">⚠️ ${t.obs}</div>`:''}
 
         <!-- SELEÇÃO DE AUXILIAR INLINE -->
         <div style="background:var(--surface2);border-radius:8px;padding:10px;margin-top:6px">
           <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px">
-            <i class="fas fa-user-check"></i> Selecionar Auxiliar para Despacho
+            ✅ Selecionar Auxiliar para Despacho
           </div>
           ${auxs.length===0?`<div style="font-size:12px;color:var(--muted)">Nenhum auxiliar cadastrado. <button class="btn btn-xs btn-primary" onclick="go('adm-cadastro')">Cadastrar</button></div>`:`
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -1472,10 +1472,10 @@ function trPainel(c){
               }).join('')}
             </select>
             <button class="btn btn-primary btn-sm" onclick="despacharDireto('${t.id}')">
-              <i class="fas fa-paper-plane"></i> Despachar
+               Despachar
             </button>
             <button class="btn btn-sm" style="background:var(--red-lt);color:var(--red)" onclick="cancelarTransp('${t.id}')">
-              <i class="fas fa-times"></i>
+              ✕
             </button>
           </div>`}
         </div>
@@ -1486,7 +1486,7 @@ function trPainel(c){
   // Em curso
   const cursoEl = document.getElementById('curso-list');
   if(cursoEl){
-    if(!actv.length){ cursoEl.innerHTML='<div class="empty" style="padding:16px"><i class="fas fa-check-circle"></i><p>Nenhum transporte em curso</p></div>'; }
+    if(!actv.length){ cursoEl.innerHTML='<div class="empty" style="padding:16px">✅<p>Nenhum transporte em curso</p></div>'; }
     else cursoEl.innerHTML = actv.map(t=>{
       const aux=S.usuarios.find(u=>u.id===t.auxId);
       const tempoDecorrido=Math.floor((Date.now()-(t.tsSolicitacao||t.ts))/60000);
@@ -1517,7 +1517,7 @@ function trPainel(c){
           <span>${atrasado?'⚠️ FORA DO PRAZO':Math.max(0,35-tempoDecorrido)+'min restantes'}</span>
         </div>
         <div class="req-act">
-          <button class="btn btn-xs btn-success" onclick="concluirTransp('${t.id}')"><i class="fas fa-check"></i> Concluir</button>
+          <button class="btn btn-xs btn-success" onclick="concluirTransp('${t.id}')">✓ Concluir</button>
           <button class="btn btn-xs" style="background:var(--red-lt);color:var(--red)" onclick="abrirIncidente('${t.id}')">⚠️ Incidente</button>
         </div>
       </div>`;
@@ -1566,7 +1566,7 @@ function despacharDireto(transpId){
 function trMiniList(id, list){
   const el=document.getElementById(id);
   if(!el) return;
-  if(!list.length){ el.innerHTML='<div class="empty" style="padding:16px"><i class="fas fa-check-circle"></i><p>Nenhum</p></div>'; return; }
+  if(!list.length){ el.innerHTML='<div class="empty" style="padding:16px">✅<p>Nenhum</p></div>'; return; }
   el.innerHTML=list.map(t=>`
     <div class="req-card ${t.prio}" style="margin-bottom:8px">
       <div class="req-head">
@@ -1574,13 +1574,13 @@ function trMiniList(id, list){
         <span class="badge ${prioBadge(t.prio)}">${prioLbl(t.prio)}</span>
       </div>
       <div class="req-meta">
-        <span><i class="fas fa-map-marker-alt"></i>${t.origem}</span>
-        <span><i class="fas fa-flag-checkered"></i>${t.destino}</span>
-        <span><i class="fas fa-clock"></i>${elapsed(t.ts)}</span>
+        <span>📍${t.origem}</span>
+        <span>🏁${t.destino}</span>
+        <span>⏱${elapsed(t.ts)}</span>
       </div>
       <div class="req-act">
-        ${t.status==='pending'?`<button class="btn btn-xs btn-primary" onclick="atribuirAux('${t.id}')"><i class="fas fa-user-check"></i> Atribuir</button>`:''}
-        ${t.status==='active'?`<button class="btn btn-xs btn-success" onclick="concluirTransp('${t.id}')"><i class="fas fa-check"></i> Concluir</button>`:''}
+        ${t.status==='pending'?`<button class="btn btn-xs btn-primary" onclick="atribuirAux('${t.id}')">✅ Atribuir</button>`:''}
+        ${t.status==='active'?`<button class="btn btn-xs btn-success" onclick="concluirTransp('${t.id}')">✓ Concluir</button>`:''}
       </div>
     </div>`).join('');
 }
@@ -1589,7 +1589,7 @@ function auxCards(id){
   const el=document.getElementById(id);
   if(!el) return;
   const auxs=S.usuarios.filter(u=>u.setor==='transp_aux');
-  if(!auxs.length){ el.innerHTML='<div class="empty" style="padding:16px"><i class="fas fa-person-walking"></i><p>Nenhum auxiliar cadastrado</p></div>'; return; }
+  if(!auxs.length){ el.innerHTML='<div class="empty" style="padding:16px">🚶<p>Nenhum auxiliar cadastrado</p></div>'; return; }
   el.innerHTML=auxs.map(a=>{
     const myT=S.transportes.find(t=>t.auxId===a.id&&t.status==='active');
     return `<div class="aux-card">
@@ -1597,7 +1597,7 @@ function auxCards(id){
       <div class="aux-info">
         <div class="aux-name">${a.nome}</div>
         <div class="aux-st">${myT?'<span class="badge b-prog">Em Rota</span>':'<span class="badge b-free">Disponível</span>'}</div>
-        ${myT?`<div class="aux-loc"><i class="fas fa-map-marker-alt"></i> ${myT.origem} → ${myT.destino}</div>`:''}
+        ${myT?`<div class="aux-loc">📍 ${myT.origem} → ${myT.destino}</div>`:''}
       </div>
     </div>`;}).join('');
 }
@@ -1614,12 +1614,12 @@ function trListar(c, filter){
   c.innerHTML=`
   <div class="page-header">
     <div><div class="page-title">${titles[filter]||'Transportes'}</div><div class="page-subtitle">${list.length} registro(s)</div></div>
-    ${isOp&&filter!=='done'?`<button class="btn btn-primary" onclick="abrirMTransp()"><i class="fas fa-plus"></i> Nova</button>`:''}
-    ${S.user.setor==='enfermagem'&&filter==='mine'?`<button class="btn btn-primary" onclick="go('enf-sol-transp')"><i class="fas fa-plus"></i> Nova Solicitação</button>`:''}
+    ${isOp&&filter!=='done'?`<button class="btn btn-primary" onclick="abrirMTransp()">+ Nova</button>`:''}
+    ${S.user.setor==='enfermagem'&&filter==='mine'?`<button class="btn btn-primary" onclick="go('enf-sol-transp')">+ Nova Solicitação</button>`:''}
   </div>
   <div style="display:flex;flex-direction:column;gap:9px" id="tr-list"></div>`;
   const el=document.getElementById('tr-list');
-  if(!list.length){ el.innerHTML='<div class="empty"><i class="fas fa-check-circle"></i><p>Nenhum transporte</p></div>'; return; }
+  if(!list.length){ el.innerHTML='<div class="empty">✅<p>Nenhum transporte</p></div>'; return; }
   list.forEach(t=>{
     const aux=S.usuarios.find(u=>u.id===t.auxId);
     const canAtrib=isOp&&t.status==='pending';
@@ -1628,27 +1628,27 @@ function trListar(c, filter){
     div.className=`req-card ${t.prio}`;
     div.innerHTML=`
       <div class="req-head">
-        <div class="req-ttl"><i class="fas fa-user" style="font-size:10px;color:var(--muted)"></i> ${t.paciente}</div>
+        <div class="req-ttl"> ${t.paciente}</div>
         <div style="display:flex;gap:5px">
           <span class="badge ${prioBadge(t.prio)}">${prioLbl(t.prio)}</span>
           <span class="badge ${stBadge(t.status)}">${stLbl(t.status)}</span>
         </div>
       </div>
       <div class="req-meta">
-        <span><i class="fas fa-map-marker-alt"></i>${t.origem}</span>
-        <span><i class="fas fa-arrow-right"></i>${t.destino}</span>
-        ${t.equip?`<span><i class="fas fa-wheelchair"></i>${t.equip}</span>`:''}
-        <span><i class="fas fa-user-nurse"></i>${t.solicitante}</span>
-        <span><i class="fas fa-clock"></i>${dt(t.ts)}</span>
+        <span>📍${t.origem}</span>
+        <span>→${t.destino}</span>
+        ${t.equip?`<span>♿${t.equip}</span>`:''}
+        <span>👩‍⚕️${t.solicitante}</span>
+        <span>⏱${dt(t.ts)}</span>
       </div>
-      ${t.obs?`<div style="font-size:11px;color:var(--orange);margin-bottom:8px"><i class="fas fa-exclamation-triangle"></i> ${t.obs}</div>`:''}
-      ${aux?`<div style="font-size:11px;color:var(--muted);margin-bottom:7px"><i class="fas fa-person-walking" style="color:var(--purple)"></i> Auxiliar: <strong>${aux.nome}</strong></div>`:''}
+      ${t.obs?`<div style="font-size:11px;color:var(--orange);margin-bottom:8px">⚠️ ${t.obs}</div>`:''}
+      ${aux?`<div style="font-size:11px;color:var(--muted);margin-bottom:7px"> Auxiliar: <strong>${aux.nome}</strong></div>`:''}
       ${t.status==='active'?`<div class="prog-bar"><div class="prog-fill" style="width:${Math.min(100,(t.elapsed/900)*100)}%"></div></div>
         <div style="font-size:10px;color:var(--muted);margin-top:3px;font-family:var(--mono)">Em rota: ${Math.floor(t.elapsed/60)}min ${t.elapsed%60}s</div>`:''}
       <div class="req-act" style="margin-top:9px">
-        ${canAtrib?`<button class="btn btn-xs btn-primary" onclick="atribuirAux('${t.id}')"><i class="fas fa-user-check"></i> Atribuir</button>`:''}
-        ${canConc?`<button class="btn btn-xs btn-success" onclick="concluirTransp('${t.id}')"><i class="fas fa-check"></i> Concluir</button>`:''}
-        ${canAtrib?`<button class="btn btn-xs btn-danger" onclick="cancelarTransp('${t.id}')"><i class="fas fa-times"></i></button>`:''}
+        ${canAtrib?`<button class="btn btn-xs btn-primary" onclick="atribuirAux('${t.id}')">✅ Atribuir</button>`:''}
+        ${canConc?`<button class="btn btn-xs btn-success" onclick="concluirTransp('${t.id}')">✓ Concluir</button>`:''}
+        ${canAtrib?`<button class="btn btn-xs btn-danger" onclick="cancelarTransp('${t.id}')">✕</button>`:''}
         ${t.status==='done'?`<span style="font-size:10px;color:var(--muted)">Concluído em ${dt(t.tsConc)}</span>`:''}
       </div>`;
     el.appendChild(div);
@@ -1738,7 +1738,7 @@ function trAuxiliares(c){
   c.innerHTML=`
   <div class="page-header">
     <div><div class="page-title">Auxiliares de Transporte</div><div class="page-subtitle">${auxs.length} auxiliar(es) cadastrado(s)</div></div>
-    <button class="btn btn-primary" onclick="go('adm-cadastro')"><i class="fas fa-user-plus"></i> Cadastrar Auxiliar</button>
+    <button class="btn btn-primary" onclick="go('adm-cadastro')">+ Cadastrar Auxiliar</button>
   </div>
   <div class="card">
     ${auxs.map(a=>{
@@ -1747,4 +1747,51 @@ function trAuxiliares(c){
         <div class="aux-av">${a.nome.charAt(0)}</div>
         <div class="aux-info">
           <div class="aux-name">${a.nome}</div>
-          <div class="aux-st">${myT?'<span cl
+          <div class="aux-st">${myT?'<span class="badge b-prog">Em Rota</span>':'<span class="badge b-free">Disponível</span>'}</div>
+          ${myT?`<div class="aux-loc">📍 ${myT.origem} → ${myT.destino}: ${myT.paciente}</div>`:''}
+        </div>
+      </div>`;}).join('')||'<div class="empty">🚶<p>Nenhum auxiliar</p></div>'}
+  </div>`;
+}
+
+/* ══════════════════════════════════════════════
+   AUXILIAR DE TRANSPORTE
+══════════════════════════════════════════════ */
+function auxTarefas(c){
+  const minhas=S.transportes.filter(t=>t.auxId===S.user.id&&t.status==='active');
+  c.innerHTML=`
+  <div class="page-header"><div><div class="page-title">Minhas Tarefas</div><div class="page-subtitle">${S.user.nome}</div></div></div>
+  <div style="display:flex;flex-direction:column;gap:9px">
+    ${minhas.length?minhas.map(t=>`
+      <div class="req-card ${t.prio}">
+        <div class="req-head"><div class="req-ttl">${t.paciente}</div><span class="badge ${prioBadge(t.prio)}">${prioLbl(t.prio)}</span></div>
+        <div class="req-meta">
+          <span>📍${t.origem}</span>
+          <span>🏁${t.destino}</span>
+        </div>
+        ${t.equip?`<div style="font-size:11px;color:var(--muted);margin-bottom:7px">♿ ${t.equip}</div>`:''}
+        ${t.obs?`<div style="font-size:11px;color:var(--orange);margin-bottom:7px">⚠️ ${t.obs}</div>`:''}
+        <div class="prog-bar"><div class="prog-fill" style="width:${Math.min(100,(t.elapsed/900)*100)}%"></div></div>
+        <div style="font-size:10px;color:var(--muted);margin:3px 0 8px;font-family:var(--mono)">Em rota há: ${Math.floor(t.elapsed/60)}min ${t.elapsed%60}s</div>
+        <button class="btn btn-success btn-sm" onclick="concluirTransp('${t.id}')">✓ Marcar como Concluído</button>
+      </div>`).join(''):'<div class="empty">✅<p>Nenhuma tarefa atribuída no momento</p></div>'}
+  </div>`;
+}
+
+function auxHistorico(c){
+  const hist=S.transportes.filter(t=>t.auxId===S.user.id&&t.status==='done');
+  c.innerHTML=`<div class="page-header"><div><div class="page-title">Meu Histórico</div></div></div>
+  <div class="card">
+    ${hist.length?`<div class="table-wrap"><table><thead><tr><th>Paciente</th><th>Rota</th><th>Prioridade</th><th>Concluído em</th></tr></thead><tbody>
+    ${hist.map(t=>`<tr><td>${t.paciente}</td><td>${t.origem} → ${t.destino}</td><td><span class="badge ${prioBadge(t.prio)}">${prioLbl(t.prio)}</span></td><td>${dt(t.tsConc)}</td></tr>`).join('')}
+    </tbody></table></div>`:'<div class="empty">📋<p>Nenhum registro</p></div>'}
+  </div>`;
+}
+
+/* ══════════════════════════════════════════════
+   ENFERMAGEM
+══════════════════════════════════════════════ */
+function enfPainel(c){
+  // Mostra transportes e hotelaria de TODA a enfermagem (setor), não só do usuário logado
+  const myT=S.transportes.filter(t=>t.setor==='enfermagem');
+  const myH=S.ho
